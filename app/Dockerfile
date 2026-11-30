@@ -1,7 +1,7 @@
 FROM python:3.13-slim
 WORKDIR /usr/local/app
 
-COPY requirement.txt ./
+COPY app/requirement.txt /app
 RUN pip install --no-cache-dir -r requirement.txt
 
 COPY app/app.py /app
