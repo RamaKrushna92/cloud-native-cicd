@@ -22,15 +22,12 @@ jobs:
 
       - name: Display the build information
         run: |
-          echo: "Workflow_Number: $GITHUB_RUN_NUMBER"
-          echo: "Application_Name: $APPLICATION_NAME"
-          echo: "GitHub_Repo: $GITHUB_REPOSITORY"
-          echo: "GitHub_Actor: $GITHUB_ACTOR"
-          echo: "Branch: $GITHUB_BASE_REF"
-          echo: "Image_Tag: $IMAGE_TAG"
-      
-      # - name: Build Docker Image..
-      #   run: docker build -t ${DOCKER_USERNAME}/${cloud-native-cicd}-$IMAGE_TAG
+          echo: "Workflow_Number: ${GITHUB_RUN_NUMBER}"
+          echo: "Application_Name: ${APPLICATION_NAME}"
+          echo: "GitHub_Repo: ${GITHUB_REPOSITORY}"
+          echo: "GitHub_Actor: ${GITHUB_ACTOR}"
+          echo: "Branch: ${GITHUB_BASE_REF}"
+          echo: "Image_Tag: ${IMAGE_TAG}"
       
       - name: Login to Docker Hub
         uses: docker/login-action@v4
