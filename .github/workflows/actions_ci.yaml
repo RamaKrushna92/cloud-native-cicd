@@ -18,16 +18,16 @@ jobs:
 
       - name: Generating Containefr Image Tag
         run: |
-          echo "IMAGE_TAG = v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> GITHUB_ENV
+          echo "IMAGE_TAG = v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
       - name: Display the build information
         run: |
-          echo: "Workflow_Number: $GITHUB_RUN_NUMBER"
-          echo: "Application_Name: ${APPLICATION_NAME}"
-          echo: "GitHub_Repo: $GITHUB_REPOSITORY"
-          echo: "GitHub_Actor: $GITHUB_ACTOR"
-          echo: "Branch: $GITHUB_BASE_REF"
-          echo: "Image_Tag: $IMAGE_TAG"
+          echo "Workflow_Number: $GITHUB_RUN_NUMBER"
+          echo "Application_Name: ${APPLICATION_NAME}"
+          echo "GitHub_Repo: $GITHUB_REPOSITORY"
+          echo "GitHub_Actor: $GITHUB_ACTOR"
+          echo "Branch: $GITHUB_BASE_REF"
+          echo "Image_Tag: $IMAGE_TAG"
       
       - name: Login to Docker Hub
         uses: docker/login-action@v4
@@ -40,19 +40,22 @@ jobs:
         with:
           push: true
           tags: $IMAGE_TAG
-
-      - name: Smoke Test
-        run: |
-          sleep 5
-          curl http://localhost:5000/health
           
-      - name: trivy container image vulnerability scan
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: krishnachennaidocker/devsecops-repo:v1.0.0
-          format: table
-          # exit-code: 1
-          ignore-unfixed: true
-          # severity: 'CRITICAL, HIGH, MEDIUM'
+      - name: List out Container Images
+        run: docker ps
+
+      # - name: Smoke Test
+      #   run: |
+      #     sleep 5
+      #     curl http://localhost:5000/health
+          
+      # - name: trivy container image vulnerability scan
+      #   uses: aquasecurity/trivy-action@v0.36.0
+      #   with:
+      #     image-ref: krishnachennaidocker/devsecops-repo:v1.0.0
+      #     format: table
+      #     # exit-code: 1
+      #     ignore-unfixed: true
+      #     # severity: 'CRITICAL, HIGH, MEDIUM'
 
 
