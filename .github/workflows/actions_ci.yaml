@@ -6,7 +6,6 @@ on:
 env: 
   DOCKERHUB_USERNAME: kubesecops
   APPLICATION_NAME: payments-services
-  IMAGE_NAME: paymets-service
   DOCKER_REPOSITORY: cloud-native-cicd
 
 
@@ -21,7 +20,7 @@ jobs:
 
       - name: Generating Containefr Image Tag
         run: |
-          echo "IMAGE_TAG=$DOCKERHUB_USERNAME/$DOCKER_REPOSITORY/$IMAGE_NAME:v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=$DOCKERHUB_USERNAME/$DOCKER_REPOSITORY:v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
       - name: Display the build information
         run: |
@@ -36,7 +35,7 @@ jobs:
         uses: docker/login-action@v4
         with:
           username: ${{ env.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }} 
 
       - name: Build and push
         uses: docker/build-push-action@v7
