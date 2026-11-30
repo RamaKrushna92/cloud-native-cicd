@@ -39,7 +39,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: $IMAGE_TAG
+          tags: ${{ env.IMAGE_TAG }}
 
       - name: List out Container Images
         run: docker ps
