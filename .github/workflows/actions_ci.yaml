@@ -18,9 +18,9 @@ jobs:
       - name: checkout repository ${{ github.repository }}
         uses: actions/checkout@v7
 
-      - name: Generating Containefr Image Tag
+      - name: Generating Container Image Tag
         run: |
-          echo "IMAGE_TAG=$DOCKERHUB_USERNAME/$DOCKER_REPOSITORY:v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=${DOCKERHUB_USERNAME}/${DOCKER_REPOSITORY}:v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
 
       - name: Display the build information
         run: |
@@ -36,6 +36,10 @@ jobs:
         with:
           username: ${{ env.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }} 
+
+      - name: Display Container image tag
+        run: |
+          echo "Container Image Tag: $IMAGE_TAG"
 
       - name: Build and push
         uses: docker/build-push-action@v7
