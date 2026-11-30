@@ -10,4 +10,4 @@ EXPOSE 5000
 RUN useradd ubuntu
 USER ubuntu
 
-CMD ["python3", "app.py"]
+CMD ["python3", "/app/app.py"]
