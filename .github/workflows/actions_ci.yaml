@@ -2,6 +2,12 @@ name: CI-WORKFLOW-DOCKER-BUILD
 on:
   workflow_dispatch:
   # push
+
+env: 
+  APPLICATION_NAME: payments-services
+  DOCKER_REPOSITORY: cloud-native-cicd
+
+
 jobs:
   EXECUTE_CI_JOB:
     runs-on: ubuntu-latest
@@ -9,18 +15,34 @@ jobs:
     steps:
       - name: checkout repository ${{ github.repository }}
         uses: actions/checkout@v7
-      
-      - name: Build Docker Image..
-        run: docker build -t krishnachennaidocker/devsecops-repo:v1.0.0 .
 
-      - name: List out the images
-        run: docker images
-      
-      - name: Run Docker Container
-        run: docker run -d -p 5000:5000 --name devsecops-flask-container krishnachennaidocker/devsecops-repo:v1.0.0
+      - name: Generating Containefr Image Tag
+        run: |
+          echo "IMAGE_TAG = v${GITHUB_RUN_NUMBER}-${GITHUB_SHA: :7}" >> GITHUB_ENV
 
-      - name: List Out Containers
-        run: docker ps
+      - name: Display the build information
+        run: |
+          echo: "Workflow_Number: $GITHUB_RUN_NUMBER"
+          echo: "Application_Name: $APPLICATION_NAME"
+          echo: "GitHub_Repo: $GITHUB_REPOSITORY"
+          echo: "GitHub_Actor: $GITHUB_ACTOR"
+          echo: "Branch: $GITHUB_BASE_REF"
+          echo: "Image_Tag: $IMAGE_TAG"
+      
+      # - name: Build Docker Image..
+      #   run: docker build -t ${DOCKER_USERNAME}/${cloud-native-cicd}-$IMAGE_TAG
+      
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          tags: $IMAGE_TAG
 
       - name: Smoke Test
         run: |
