@@ -1,7 +1,13 @@
-name: CI-WORKFLOW-DOCKER-BUILD
+name: CI_WORKFLOW_FOR_CONTAINER_IMAGE_BUILD
 on:
   workflow_dispatch:
-  # push
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - closed
+      - synchronize
 
 env: 
   DOCKERHUB_USERNAME: kubesecops
@@ -25,7 +31,7 @@ jobs:
           echo "Workflow_Number: $GITHUB_RUN_NUMBER"
           echo "Application_Name: $APPLICATION_NAME"
           echo "GitHub_Repo: $GITHUB_REPOSITORY"
-          echo "GitHub_Actor: $GITHUB_ACTOR"
+          # echo "GitHub_Actor: $GITHUB_ACTOR"
           echo "Branch: $GITHUB_REF_NAME"
           echo "Image_Tag: $IMAGE_TAG"
 
