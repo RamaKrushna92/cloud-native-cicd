@@ -8,8 +8,6 @@ env:
   APPLICATION_NAME: payments-services
   DOCKER_REPOSITORY: cloud-native-cicd
 
-
-
 jobs:
   EXECUTE_CI_JOB:
     runs-on: ubuntu-latest
@@ -30,40 +28,38 @@ jobs:
           echo "GitHub_Actor: $GITHUB_ACTOR"
           echo "Branch: $GITHUB_REF_NAME"
           echo "Image_Tag: $IMAGE_TAG"
-      
+
+      - name: Display Container image tag
+        run: |
+          echo "Container Image Tag: $IMAGE_TAG"
+
+      - name: Build Container image.
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./app/Dockerfile
+          load: true
+          tags: ${{ env.IMAGE_TAG }}
+
+      - name: trivy container image vulnerability scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_TAG }}
+          format: table
+          # exit-code: 1
+          ignore-unfixed: true
+          # severity: 'CRITICAL, HIGH, MEDIUM'
+
       - name: Login to Docker Hub
         uses: docker/login-action@v4
         with:
           username: ${{ env.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }} 
 
-      - name: Display Container image tag
-        run: |
-          echo "Container Image Tag: $IMAGE_TAG"
-
-      - name: Build and push
+      - name: Push Container image into Registry.
         uses: docker/build-push-action@v7
         with:
           context: .
           file: ./app/Dockerfile
           push: true
           tags: ${{ env.IMAGE_TAG }}
-
-      - name: List out Container Images
-        run: docker ps
-
-      # - name: Smoke Test
-      #   run: |
-      #     sleep 5
-      #     curl http://localhost:5000/health
-          
-      # - name: trivy container image vulnerability scan
-      #   uses: aquasecurity/trivy-action@v0.36.0
-      #   with:
-      #     image-ref: krishnachennaidocker/devsecops-repo:v1.0.0
-      #     format: table
-      #     # exit-code: 1
-      #     ignore-unfixed: true
-      #     # severity: 'CRITICAL, HIGH, MEDIUM'
-
-
