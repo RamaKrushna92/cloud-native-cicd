@@ -2,6 +2,12 @@ name: CI-WORKFLOW-DOCKER-BUILD
 on:
   workflow_dispatch:
   # push
+
+env: 
+  DOCKERHUB_USERNAME: kubesecops
+  APPLICATION_NAME: payments-services
+  DOCKER_REPOSITORY: cloud-native-cicd
+
 jobs:
   EXECUTE_CI_JOB:
     runs-on: ubuntu-latest
@@ -9,31 +15,51 @@ jobs:
     steps:
       - name: checkout repository ${{ github.repository }}
         uses: actions/checkout@v7
-      
-      - name: Build Docker Image..
-        run: docker build -t krishnachennaidocker/devsecops-repo:v1.0.0 .
 
-      - name: List out the images
-        run: docker images
-      
-      - name: Run Docker Container
-        run: docker run -d -p 5000:5000 --name devsecops-flask-container krishnachennaidocker/devsecops-repo:v1.0.0
-
-      - name: List Out Containers
-        run: docker ps
-
-      - name: Smoke Test
+      - name: Generating Container Image Tag
         run: |
-          sleep 5
-          curl http://localhost:5000/health
-          
+          echo "IMAGE_TAG=${DOCKERHUB_USERNAME}/${DOCKER_REPOSITORY}:v${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Display the build information
+        run: |
+          echo "Workflow_Number: $GITHUB_RUN_NUMBER"
+          echo "Application_Name: $APPLICATION_NAME"
+          echo "GitHub_Repo: $GITHUB_REPOSITORY"
+          echo "GitHub_Actor: $GITHUB_ACTOR"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Image_Tag: $IMAGE_TAG"
+
+      - name: Display Container image tag
+        run: |
+          echo "Container Image Tag: $IMAGE_TAG"
+
+      - name: Build Container image.
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./app/Dockerfile
+          load: true
+          tags: ${{ env.IMAGE_TAG }}
+
       - name: trivy container image vulnerability scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: krishnachennaidocker/devsecops-repo:v1.0.0
+          image-ref: ${{ env.IMAGE_TAG }}
           format: table
           # exit-code: 1
           ignore-unfixed: true
           # severity: 'CRITICAL, HIGH, MEDIUM'
 
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }} 
 
+      - name: Push Container image into Registry.
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: ./app/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE_TAG }}
