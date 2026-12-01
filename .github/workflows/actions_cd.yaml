@@ -1,0 +1,13 @@
+name: CD_WORKFLOW_FOR CONTAINER_IMAGE_DEPLOYMENT
+
+on:
+  workflow_dispatch:
+    
+jobs:
+  EXECUTE_CD_JOB:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: This is an Deployment Job
+        run: |
+          echo "Exucte the Helm charts."
