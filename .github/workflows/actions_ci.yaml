@@ -31,7 +31,7 @@ jobs:
           echo "Workflow_Number: $GITHUB_RUN_NUMBER"
           echo "Application_Name: $APPLICATION_NAME"
           echo "GitHub_Repo: $GITHUB_REPOSITORY"
-          echo "GitHub_Actor: $GITHUB_ACTOR"
+          # echo "GitHub_Actor: $GITHUB_ACTOR"
           echo "Branch: $GITHUB_REF_NAME"
           echo "Image_Tag: $IMAGE_TAG"
 
