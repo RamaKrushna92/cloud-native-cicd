@@ -1,13 +1,14 @@
-name: CI-WORKFLOW-DOCKER-BUILD
+name: CI_WORKFLOW_FOR_CONTAINER_IMAGE_BUILD
 on:
   workflow_dispatch:
   pull_request:
     branches:
       - main
     types:
+      - opened
       - closed
       - synchronize
-      
+
 env: 
   DOCKERHUB_USERNAME: kubesecops
   APPLICATION_NAME: payments-services
