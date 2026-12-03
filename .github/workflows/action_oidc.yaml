@@ -17,7 +17,7 @@ jobs:
         with:
           audience: sts.amazonaws.com
           aws-region: eu-north-1
-          role-to-assume: ${{ secrets.AWSACTIONS_OIDCROLE }}
+          role-to-assume: ${{ secrets.OIDC_GITHUB_ROLE }}
 
       - name: Verify AWS Authentication
         run: |
