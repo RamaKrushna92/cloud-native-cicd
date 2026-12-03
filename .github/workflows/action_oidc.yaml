@@ -12,6 +12,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      - name: Check AWS Role ARN
+        run: |
+          echo "Checking whether role ARN is configured"
+          if [ -z "${{ secrets.AWSACTIONS_OIDCROLE }}" ]; then
+            echo "Role ARN secret is missing"
+            exit 1
+          fi
+          echo "Role ARN secret is configured"
+
       - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
