@@ -12,38 +12,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
-
-      - name: Check GitHub OIDC Token
-        env:
-          AUDIENCE: sts.amazonaws.com
-        run: |
-          TOKEN=$(curl -sLS \
-            -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${AUDIENCE}" \
-            | jq -r '.value')
-
-          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
-            echo "Failed to retrieve GitHub OIDC token"
-            exit 1
-          fi
-
-          TOKEN="$TOKEN" python3 -c '
-          import os, json, base64
-
-          token = os.environ["TOKEN"]
-          payload = token.split(".")[1]
-          payload += "=" * (-len(payload) % 4)
-
-          claims = json.loads(
-              base64.urlsafe_b64decode(payload)
-          )
-
-          print("Issuer:", claims.get("iss"))
-          print("Audience:", claims.get("aud"))
-          print("Subject:", claims.get("sub"))
-          '
-
       - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
@@ -51,9 +19,9 @@ jobs:
           aws-region: eu-north-1
           role-to-assume: ${{ secrets.OIDC_GITHUB_ROLE }}
 
-      - name: Verify AWS Authentication
+      - name: Verify eks cluster access
         run: |
-          aws sts get-caller-identity
+          kubectl config get-contexts
 
 
   
