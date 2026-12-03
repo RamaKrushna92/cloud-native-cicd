@@ -3,14 +3,13 @@ name: OIDC_AUTHENTICATION_TEST
   push:
     branches:
       - feature/oidcprovider
+permissions:
+  id-token: write
+  contents: read
 
 jobs:
   EXECUTE_OIDC_JOB:
     runs-on: ubuntu-latest
-  
-    permissions:
-      id-token: write
-      contents: read
 
     steps:
       - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
@@ -20,9 +19,9 @@ jobs:
           aws-region: eu-north-1
           role-to-assume: ${{secrets.AWSACTIONS_OIDCROLE}}
 
-      - name: Test authentication
+      - name: Verify AWS Authentication
         run: |
-          kubectl config get-contexts
+          aws sts get-caller-identity
 
 
   
