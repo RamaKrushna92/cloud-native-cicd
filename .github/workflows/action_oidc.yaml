@@ -2,7 +2,7 @@ name: OIDC_AUTHENTICATION_TEST
 'on':
   push:
     branches:
-      - push
+      - feature/feature/oidcprovider
 
 jobs:
   EXECUTE_OIDC_JOB:
@@ -19,7 +19,7 @@ jobs:
       - name: Test authentication
         run: |
           kubectl config get-contexts
-          
+
 
   
 
