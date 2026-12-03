@@ -21,7 +21,8 @@ jobs:
 
       - name: Verify eks cluster access
         run: |
-          kubectl config get-contexts
+          kubectl get all
+          kubectl get ns
 
 
   
