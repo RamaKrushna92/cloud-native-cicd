@@ -2,7 +2,7 @@ name: OIDC_AUTHENTICATION_TEST
 'on':
   push:
     branches:
-      - feature/feature/oidcprovider
+      - feature/oidcprovider
 
 jobs:
   EXECUTE_OIDC_JOB:
