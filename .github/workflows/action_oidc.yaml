@@ -12,26 +12,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Validate Role ARN
-        env:
-          ROLE_ARN: ${{ secrets.AWSACTIONS_OIDCROLE }}
-        run: |
-          echo "Checking IAM role ARN..."
-
-          printf 'ARN length: %s\n' "${#ROLE_ARN}"
-
-          if [[ "$ROLE_ARN" =~ ^arn:aws:iam::[0-9]{12}:role/.+ ]]; then
-            echo "Valid IAM role ARN format"
-          else
-            echo "Invalid IAM role ARN format"
-            echo "Check the AWS secret value, account ID and whitespace."
-            exit 1
-          fi
-
       - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-          audience: sts.amazonaws.com.cn
+          audience: sts.amazonaws.com
           aws-region: eu-north-1
           role-to-assume: ${{ secrets.AWSACTIONS_OIDCROLE }}
 
