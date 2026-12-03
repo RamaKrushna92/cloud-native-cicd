@@ -16,12 +16,15 @@ jobs:
         env:
           ROLE_ARN: ${{ secrets.AWSACTIONS_OIDCROLE }}
         run: |
-          echo "Validating IAM role ARN..."
+          echo "Checking IAM role ARN..."
+
+          printf 'ARN length: %s\n' "${#ROLE_ARN}"
 
           if [[ "$ROLE_ARN" =~ ^arn:aws:iam::[0-9]{12}:role/.+ ]]; then
-            echo "IAM Role ARN format is valid"
+            echo "Valid IAM role ARN format"
           else
-            echo "Invalid IAM Role ARN"
+            echo "Invalid IAM role ARN format"
+            echo "Check the AWS secret value, account ID and whitespace."
             exit 1
           fi
 
