@@ -17,7 +17,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           audience: sts.amazonaws.com.cn
-          aws-region: eu-noth-1
+          aws-region: eu-north-1
           role-to-assume: ${{secrets.AWSACTIONS_OIDCROLE}}
 
       - name: Test authentication
