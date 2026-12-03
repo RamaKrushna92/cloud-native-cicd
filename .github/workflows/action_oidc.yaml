@@ -1,0 +1,25 @@
+name: OIDC_AUTHENTICATION_TEST
+'on':
+  push:
+    branches:
+      - push
+
+jobs:
+  EXECUTE_OIDC_JOB:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          audience: sts.amazonaws.com.cn
+          aws-region: eu-noth-1
+          role-to-assume: ${{secrets.AWSACTIONS_OIDCROLE}}
+
+      - name: Test authentication
+        run: |
+          kubectl config get-contexts
+          
+
+  
+
