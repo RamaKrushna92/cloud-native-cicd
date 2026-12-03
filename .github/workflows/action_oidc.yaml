@@ -7,6 +7,10 @@ name: OIDC_AUTHENTICATION_TEST
 jobs:
   EXECUTE_OIDC_JOB:
     runs-on: ubuntu-latest
+  
+    permissions:
+      id-token: write
+      contents: read
 
     steps:
       - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
