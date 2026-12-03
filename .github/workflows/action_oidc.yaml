@@ -16,7 +16,7 @@ jobs:
       - name: Check AWS Role ARN
         run: |
           echo "Checking whether role ARN is configured"
-          if [ -z "${{ secrets.AWSACTIONS_OIDCROLE }}" ]; then
+          if [ -z "${{ secrets.OIDC_GITHUB_ROLE }}" ]; then
             echo "Role ARN secret is missing"
             exit 1
           fi
