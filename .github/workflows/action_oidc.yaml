@@ -1,0 +1,29 @@
+name: OIDC_AUTHENTICATION_TEST
+'on':
+  push:
+    branches:
+      - feature/oidcprovider
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  EXECUTE_OIDC_JOB:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS Credentials OIDC AUTHENTICATION TEST
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          audience: sts.amazonaws.com
+          aws-region: eu-north-1
+          role-to-assume: ${{ secrets.OIDC_GITHUB_ROLE }}
+
+      # - name: Verify eks cluster access
+      #   run: |
+      #     kubectl get all
+      #     kubectl get ns
+
+
+  
+
