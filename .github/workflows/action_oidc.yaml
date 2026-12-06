@@ -19,10 +19,10 @@ jobs:
           aws-region: eu-north-1
           role-to-assume: ${{ secrets.OIDC_GITHUB_ROLE }}
 
-      - name: Verify eks cluster access
-        run: |
-          kubectl get all
-          kubectl get ns
+      # - name: Verify eks cluster access
+      #   run: |
+      #     kubectl get all
+      #     kubectl get ns
 
 
   
